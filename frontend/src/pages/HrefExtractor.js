@@ -46,11 +46,7 @@ export default function HrefExtractor() {
     }, 1500);
   };
 
-  const clearAll = () => {
-    setInput("");
-    setCopiedIndex(null);
-    setCopiedAll(false);
-  };
+
 
   return (
     <Layout>

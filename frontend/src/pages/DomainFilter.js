@@ -31,8 +31,7 @@ export default function DomainFilter() {
     );
   }, [originalDomains, domainsToRemove]);
 
-  const removedCount =
-    originalDomains.length - filteredDomains.length;
+
 
   const handleCopy = async () => {
     if (!filteredDomains.length) return;
@@ -48,11 +47,6 @@ export default function DomainFilter() {
     }, 2000);
   };
 
-  const handleClear = () => {
-    setAllDomains("");
-    setRemoveDomains("");
-    setCopied(false);
-  };
 
   return (
 

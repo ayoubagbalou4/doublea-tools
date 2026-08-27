@@ -28,8 +28,6 @@ export default function ServerUnique() {
         });
     }, [servers]);
 
-    const duplicateCount =
-        servers.length - uniqueServers.length;
 
     const copyResults = async () => {
         if (!uniqueServers.length) return;
