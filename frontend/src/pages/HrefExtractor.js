@@ -199,23 +199,3 @@ export default function HrefExtractor() {
 /* --------------------------------
    Stat Card
 -------------------------------- */
-
-function StatCard({ label, value, icon }) {
-  return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-      <div className="flex items-center justify-between">
-        <p className="text-sm font-medium text-slate-500">
-          {label}
-        </p>
-
-        <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-50 text-sm font-bold text-blue-600">
-          {icon}
-        </div>
-      </div>
-
-      <p className="mt-3 text-3xl font-bold text-slate-900">
-        {value}
-      </p>
-    </div>
-  );
-}
