@@ -368,7 +368,7 @@ export default function ToolsPage() {
           </h1>
 
           <p className="mt-2 text-slate-500">
-            Useful utilities for domains and YouTube videos.
+            Useful utilities for domains
           </p>
         </div>
 
