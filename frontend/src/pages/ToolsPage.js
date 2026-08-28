@@ -441,11 +441,6 @@ google.com`}
         <section className="mt-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
 
           <div className="mb-5">
-            <h2 className="text-lg font-semibold">
-              Y P
-            </h2>
-
-            
           </div>
 
           {/* URL */}
@@ -460,13 +455,13 @@ google.com`}
                   loadVideo();
                 }
               }}
-              placeholder="Paste"
-              className="flex-1 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 font-mono text-sm outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:bg-white focus:ring-4 focus:ring-blue-500/10"
+              placeholder=""
+              className="flex-1 rounded-xl border text-white border-slate-200 bg-slate-50 px-4 py-3 font-mono text-sm outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:bg-white focus:ring-4 focus:ring-blue-500/10"
             />
 
             <button
               onClick={loadVideo}
-              className="rounded-xl bg-blue-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700"
+              className="rounded-xl bg-slate-50 px-6 py-3 text-sm font-semibold text-white shadow-sm transition"
             >
               Load
             </button>
@@ -483,7 +478,7 @@ google.com`}
           
 
           {/* Time */}
-          <div className="mt-4 text-center font-mono text-sm text-slate-500">
+          <div className="mt-4 text-center font-mono text-xs text-slate-500">
             {formatTime(currentTime)}
             {" - "}
             {formatTime(duration)}
@@ -495,7 +490,7 @@ google.com`}
             <button
               onClick={playVideo}
               disabled={!videoLoaded}
-              className="rounded-xl border border-slate-200 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 shadow-sm transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
+              className="rounded-xl border border-slate-200 bg-white px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
             >
               ▶
             </button>
@@ -503,7 +498,7 @@ google.com`}
             <button
               onClick={pauseVideo}
               disabled={!videoLoaded}
-              className="rounded-xl border border-slate-200 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 shadow-sm transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
+              className="rounded-xl border border-slate-200 bg-white px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
             >
               ⏸
             </button>
@@ -511,7 +506,7 @@ google.com`}
             <button
               onClick={skipBack}
               disabled={!videoLoaded}
-              className="rounded-xl border border-slate-200 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 shadow-sm transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
+              className="rounded-xl border border-slate-200 bg-white px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
             >
               ↶
             </button>
@@ -519,7 +514,7 @@ google.com`}
             <button
               onClick={skipForward}
               disabled={!videoLoaded}
-              className="rounded-xl border border-slate-200 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 shadow-sm transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
+              className="rounded-xl text-white border border-slate-200 bg-white px-5 py-2.5 text-sm font-semibold  shadow-sm transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
             >
               ↷
             </button>
@@ -539,14 +534,14 @@ google.com`}
                   jumpToTime();
                 }
               }}
-              placeholder="Jump"
-              className="min-w-0 flex-1 rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 font-mono text-sm outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:bg-white focus:ring-4 focus:ring-blue-500/10"
+              placeholder=""
+              className="min-w-0 flex-1 text-green-400 rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 font-mono text-sm outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:bg-white focus:ring-4 focus:ring-blue-500/10"
             />
 
             <button
               onClick={jumpToTime}
               disabled={!videoLoaded}
-              className="rounded-xl bg-slate-900 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-40"
+              className="rounded-xl bg-slate-50 px-5 py-2.5 text-sm font-semibold text-white transition disabled:cursor-not-allowed disabled:opacity-40"
             >
               Jump
             </button>
@@ -557,7 +552,7 @@ google.com`}
             {videoLoaded ? (
               <iframe
                 ref={iframeRef}
-                className="aspect-video w-full"
+                className="aspect-video w-5"
                 src={(() => {
                   const videoId =
                     getVideoId(url);
