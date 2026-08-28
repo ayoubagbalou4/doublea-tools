@@ -6,7 +6,7 @@ export default function ToolsPage() {
   
 
   useEffect(() => {
-    document.title = "Href Extractor ";
+    document.title = "Tools";
   }, []);
 
   const [domains, setDomains] = useState("");

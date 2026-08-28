@@ -4887,7 +4887,7 @@ export default function CodeSnippets() {
     const [copiedIndex, setCopiedIndex] = useState(null);
 
     useEffect(() => {
-        document.title = "Code Snippets | ToolBox";
+        document.title = "Code Snippets";
     }, []);
 
     const copyCode = async (code, index) => {
