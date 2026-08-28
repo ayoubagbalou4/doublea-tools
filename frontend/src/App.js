@@ -7,6 +7,7 @@ import SubdomainGenerator from './pages/SubdomainGenerator';
 import SubdomainDomainGenerator from './pages/SubdomainDomainGenerator';
 import SubdomainExtractor from './pages/SubdomainExtractor';
 import ToolsPage from './pages/ToolsPage';
+import CodeSnippets from './pages/CodeSnippets';
 
 function App() {
   return (
@@ -18,6 +19,7 @@ function App() {
         <Route path="/subdomain-generator" element={<SubdomainGenerator />} />
         <Route path="/subdomain-domain-generator" element={<SubdomainDomainGenerator />} />
         <Route path="/subdomain-extractor" element={<SubdomainExtractor />} />
+        <Route path="/code-snippets" element={<CodeSnippets />} />
         <Route path="/" element={<ToolsPage />} />
       </Routes>
     </BrowserRouter>

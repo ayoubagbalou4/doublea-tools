@@ -33,6 +33,11 @@ export default function Sidebar() {
       name: "Subdomain Extractor",
       icon: "⌕",
     },
+    {
+      path: "/code-snippets",
+      name: "Code Snippets",
+      icon: "📄",
+    },
   ];
 
   return (

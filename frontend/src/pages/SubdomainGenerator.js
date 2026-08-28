@@ -7011,7 +7011,7 @@ squandermania
     <Layout>
       <div className="min-h-screen bg-slate-50 text-slate-900">
 
-        <main className="mx-auto max-w-6xl px-6 py-10">
+        <main className="mx-auto max-w-full px-6 py-10">
 
           {/* Inputs */}
           <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
