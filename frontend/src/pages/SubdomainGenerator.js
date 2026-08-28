@@ -1,8 +1,14 @@
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Layout from "./Layout";
 
 export default function SubdomainGenerator() {
+
+  useEffect(() => {
+      document.title = "Subdomain Collect";
+    }, []);
+
+  
 
   const [words1, setWords1] = useState(`potato
 perpetual

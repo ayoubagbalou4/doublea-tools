@@ -1,7 +1,13 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Layout from "./Layout";
 
 export default function DomainFilter() {
+
+  useEffect(() => {
+    document.title = "Domain Filter";
+  }, []);
+
+
   const [allDomains, setAllDomains] = useState("");
   const [removeDomains, setRemoveDomains] = useState("");
   const [copied, setCopied] = useState(false);

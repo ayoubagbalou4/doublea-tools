@@ -3,9 +3,11 @@ import { useEffect, useRef, useState } from "react";
 import Layout from "./Layout";
 
 export default function ToolsPage() {
-  /* =========================
-     DUPLICATE DOMAINS
-  ========================= */
+  
+
+  useEffect(() => {
+    document.title = "Href Extractor ";
+  }, []);
 
   const [domains, setDomains] = useState("");
 
@@ -356,7 +358,7 @@ export default function ToolsPage() {
     <div className="min-h-screen bg-slate-50 text-slate-900">
 
 
-      <main className="mx-auto max-w-6xl px-6 py-10">
+      <main className="mx-auto max-w-full px-6 py-10">
 
         {/* =========================
             PAGE HEADER

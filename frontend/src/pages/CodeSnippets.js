@@ -1,5 +1,5 @@
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Layout from "./Layout";
 
 const snippets = [
@@ -4885,6 +4885,10 @@ landidia.com.de`,
 
 export default function CodeSnippets() {
     const [copiedIndex, setCopiedIndex] = useState(null);
+
+    useEffect(() => {
+        document.title = "Code Snippets | ToolBox";
+    }, []);
 
     const copyCode = async (code, index) => {
         await navigator.clipboard.writeText(code);

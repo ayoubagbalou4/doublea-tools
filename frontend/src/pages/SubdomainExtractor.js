@@ -1,10 +1,14 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Layout from "./Layout";
 
 export default function SubdomainExtractor() {
     const [input, setInput] = useState(``);
 
     const [copied, setCopied] = useState(false);
+
+    useEffect(() => {
+        document.title = "Subdomain Extractor ";
+      }, []);
 
     const results = useMemo(() => {
         return input

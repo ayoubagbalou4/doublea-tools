@@ -1,8 +1,13 @@
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Layout from "./Layout";
 
 export default function HrefExtractor() {
+
+  useEffect(() => {
+    document.title = "Href Extractor ";
+  }, []);
+
   const [input, setInput] = useState("");
   const [copiedIndex, setCopiedIndex] = useState(null);
   const [copiedAll, setCopiedAll] = useState(false);

@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Layout from "./Layout";
 
 export default function SubdomainDomainGenerator() {
@@ -7,6 +7,10 @@ export default function SubdomainDomainGenerator() {
     const [domains, setDomains] = useState(``);
 
     const [copied, setCopied] = useState(false);
+
+    useEffect(() => {
+        document.title = "Subdomain Domain Generator ";
+      }, []);
 
     const parseList = (text) => {
         return text

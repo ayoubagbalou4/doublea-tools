@@ -1,10 +1,14 @@
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Layout from "./Layout";
 
 export default function ServerUnique() {
     const [input, setInput] = useState("");
     const [copied, setCopied] = useState(false);
+
+    useEffect(() => {
+        document.title = "Server Unique ";
+      }, []);
 
     const servers = useMemo(() => {
         return input

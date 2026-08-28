@@ -25,7 +25,7 @@ export default function Sidebar() {
     },
     {
       path: "/subdomain-domain-generator",
-      name: "Subdomain Domain Generator",
+      name: "Subdomain Collect",
       icon: "⊕",
     },
     {
@@ -36,7 +36,7 @@ export default function Sidebar() {
     {
       path: "/code-snippets",
       name: "Code Snippets",
-      icon: "📄",
+      icon: "✦",
     },
   ];
 
