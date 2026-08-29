@@ -4889,7 +4889,8 @@ Subject: __Subject
 To: __To
 Message-ID: <nl24x9h3.n3jjavjm.rustr.n0biSMTPIN_ADDED_MISSING@mx.google.com>
 X-Google-Sender-Delegation: Amazon
-Content-Type: text/html; charset="UTF-8" ` , }
+Content-Type: text/html; charset="UTF-8"` 
+    }
 ];
 
 export default function CodeSnippets() {
