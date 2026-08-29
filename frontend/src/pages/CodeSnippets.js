@@ -4881,6 +4881,15 @@ excavalan.com
 truestreamnow.info
 landidia.com.de`,
     },
+    {
+        title: "Header 1",
+        code: `Date: __smtpDate
+From: "'__From_nm'" <__Random_com[11,11,ul]@mail.__Random_com[10,10,ln].us>
+Subject: __Subject
+To: __To
+Message-ID: <nl24x9h3.n3jjavjm.rustr.n0biSMTPIN_ADDED_MISSING@mx.google.com>
+X-Google-Sender-Delegation: Amazon
+Content-Type: text/html; charset="UTF-8"`
 ];
 
 export default function CodeSnippets() {
