@@ -393,15 +393,13 @@ export default function YouTubeSearch() {
           <div className="mt-6 flex h-64 flex-col items-center justify-center rounded-2xl border border-dashed border-slate-200 bg-white">
 
             <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-slate-50 text-2xl">
-              ▶
             </div>
 
             <p className="font-semibold text-slate-700">
-              Search YouTube
             </p>
 
             <p className="mt-1 text-sm text-slate-400">
-              Enter a query and click Search YouTube.
+              Enter a query and click Search.
             </p>
 
           </div>
