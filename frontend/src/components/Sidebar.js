@@ -122,7 +122,7 @@ export default function Sidebar() {
           </p>
 
           <p className="mt-1 text-[11px] text-slate-400">
-            Useful web utilities
+            Useful web <Link to="/ytb" className="flex items-center gap-3"> utilities </Link>
           </p>
         </div>
 
