@@ -9,6 +9,9 @@ export default function YouTubeSearch() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
+  const [publishedAfter, setPublishedAfter] = useState("");
+const [publishedBefore, setPublishedBefore] = useState("");
+
   const [copied, setCopied] = useState(null);
 
   // Put your API key in .env:
@@ -60,14 +63,29 @@ export default function YouTubeSearch() {
       // ==========================================
 
       const searchParams = new URLSearchParams({
-        part: "snippet",
-        q: query.trim(),
-        type: "video",
-        maxResults: String(
-          Math.min(Math.max(Number(maxResults) || 5, 1), 50)
-        ),
-        key: API_KEY,
-      });
+  part: "snippet",
+  q: query.trim(),
+  type: "video",
+  maxResults: String(
+    Math.min(Math.max(Number(maxResults) || 5, 1), 50)
+  ),
+  key: API_KEY,
+});
+
+// YouTube API expects RFC 3339 timestamps
+if (publishedAfter) {
+  searchParams.set(
+    "publishedAfter",
+    new Date(`${publishedAfter}T00:00:00Z`).toISOString()
+  );
+}
+
+if (publishedBefore) {
+  searchParams.set(
+    "publishedBefore",
+    new Date(`${publishedBefore}T23:59:59Z`).toISOString()
+  );
+}
 
       const searchResponse = await fetch(
         `https://www.googleapis.com/youtube/v3/search?${searchParams}`
@@ -193,8 +211,8 @@ export default function YouTubeSearch() {
 
         <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
 
-          <div className="grid gap-5 md:grid-cols-[1fr_180px_auto]">
-
+<div className="grid gap-5 md:grid-cols-[1fr_180px_180px_180px_auto]">
+          
             {/* Query */}
             <div>
               <label className="mb-2 block text-sm font-semibold text-slate-700">
@@ -233,6 +251,34 @@ export default function YouTubeSearch() {
                 className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm outline-none transition focus:border-blue-500 focus:bg-white focus:ring-4 focus:ring-blue-500/10"
               />
             </div>
+
+{/* Published After */}
+<div>
+  <label className="mb-2 block text-sm font-semibold text-slate-700">
+    Published After
+  </label>
+
+  <input
+    type="date"
+    value={publishedAfter}
+    onChange={(e) => setPublishedAfter(e.target.value)}
+    className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm outline-none transition focus:border-blue-500 focus:bg-white focus:ring-4 focus:ring-blue-500/10"
+  />
+</div>
+
+{/* Published Before */}
+<div>
+  <label className="mb-2 block text-sm font-semibold text-slate-700">
+    Published Before
+  </label>
+
+  <input
+    type="date"
+    value={publishedBefore}
+    onChange={(e) => setPublishedBefore(e.target.value)}
+    className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm outline-none transition focus:border-blue-500 focus:bg-white focus:ring-4 focus:ring-blue-500/10"
+  />
+</div>
 
             {/* Search Button */}
             <div className="flex items-end">
