@@ -374,9 +374,6 @@ if (publishedBefore) {
                       />
                           )}
 
-                      <div className="absolute bottom-2 right-2 rounded-md bg-black/80 px-2 py-1 font-mono text-xs font-semibold text-white">
-                        {video.duration}
-                      </div>
                     </a>
 
                     {/* Info */}
@@ -396,7 +393,7 @@ if (publishedBefore) {
                           </a>
 
                           <p className="mt-2 text-sm text-slate-500">
-                            {video.channel}
+                            {video.channel} - {video.duration}
                           </p>
 
                         </div>
