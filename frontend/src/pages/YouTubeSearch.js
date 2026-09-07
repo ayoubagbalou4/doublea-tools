@@ -413,20 +413,7 @@ if (publishedBefore) {
                         </button>
 
                       </div>
-
-                      {/* Mobile duration */}
-                      <div className="mt-3 flex items-center gap-3">
-
-                        <span className="rounded-lg bg-slate-100 px-3 py-1.5 font-mono text-xs font-semibold text-slate-600">
-                          {video.duration}
-                        </span>
-
-                        <span className="text-xs text-slate-400">
-                          Video {index + 1}
-                        </span>
-
-                      </div>
-
+                      
                     </div>
 
                   </div>
