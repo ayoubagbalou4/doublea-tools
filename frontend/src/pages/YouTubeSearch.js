@@ -4,6 +4,7 @@ import Layout from "./Layout";
 export default function YouTubeSearch() {
   const [query, setQuery] = useState("");
   const [maxResults, setMaxResults] = useState(5);
+    const [showMedia, setShowMedia] = useState(false);
 
   const [videos, setVideos] = useState([]);
   const [loading, setLoading] = useState(false);
@@ -297,6 +298,15 @@ if (publishedBefore) {
 
         </section>
 
+<label style={styles.checkbox}>
+        <input
+          type="checkbox"
+          checked={showMedia}
+          onChange={(e) => setShowMedia(e.target.checked)}
+        />
+        Show image and video
+      </label>
+
         {/* =================================
             ERROR
         ================================= */}
@@ -357,11 +367,13 @@ if (publishedBefore) {
                       rel="noopener noreferrer"
                       className="relative hidden w-48 shrink-0 overflow-hidden rounded-xl bg-slate-100 sm:block"
                     >
+                        {showMedia && (
                       <img
                         src={video.thumbnail}
                         alt={video.title}
                         className="aspect-video h-full w-full object-cover transition group-hover:scale-105"
                       />
+                          )}
 
                       <div className="absolute bottom-2 right-2 rounded-md bg-black/80 px-2 py-1 font-mono text-xs font-semibold text-white">
                         {video.duration}
