@@ -296,16 +296,15 @@ if (publishedBefore) {
 
           </div>
 
-        </section>
-
-<label style={styles.checkbox}>
-        <input
+                <input
           type="checkbox"
           checked={showMedia}
           onChange={(e) => setShowMedia(e.target.checked)}
         />
-        Show image and video
-      </label>
+        Show
+
+        </section>
+
 
         {/* =================================
             ERROR
