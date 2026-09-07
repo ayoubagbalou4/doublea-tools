@@ -4962,7 +4962,7 @@ export default function CodeSnippets() {
                                 </div>
 
                                 {/* Code */}
-                                <div className="bg-slate-950 p-5">
+                                <div className="bg-white text-dark p-5">
 
                                     <pre className="overflow-x-auto whitespace-pre-wrap break-words font-mono text-sm leading-6 text-slate-200">
                                         <code>{snippet.code}</code>
