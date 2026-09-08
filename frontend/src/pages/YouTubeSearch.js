@@ -124,33 +124,31 @@ if (publishedBefore) {
       // ==========================================
 
       const detailsParams = new URLSearchParams({
-  part: "contentDetails,statistics",
-  id: videoIds.join(","),
-  key: API_KEY,
-});
+        part: "contentDetails",
+        id: videoIds.join(","),
+        key: API_KEY,
+      });
 
-const detailsResponse = await fetch(
-  `https://www.googleapis.com/youtube/v3/videos?${detailsParams}`
-);
+      const detailsResponse = await fetch(
+        `https://www.googleapis.com/youtube/v3/videos?${detailsParams}`
+      );
 
-const detailsData = await detailsResponse.json();
+      const detailsData = await detailsResponse.json();
 
-if (!detailsResponse.ok) {
-  throw new Error(
-    detailsData?.error?.message ||
-      "Could not get video details."
-  );
-}
+      if (!detailsResponse.ok) {
+        throw new Error(
+          detailsData?.error?.message ||
+            "Could not get video details."
+        );
+      }
 
-// Map video details by ID
-const videoDetailsMap = {};
+      // Map durations by video ID
+      const durationMap = {};
 
-(detailsData.items || []).forEach((video) => {
-  videoDetailsMap[video.id] = {
-    duration: formatDuration(video.contentDetails.duration),
-    views: Number(video.statistics?.viewCount || 0),
-  };
-});
+      (detailsData.items || []).forEach((video) => {
+        durationMap[video.id] =
+          formatDuration(video.contentDetails.duration);
+      });
 
       // ==========================================
       // 3. COMBINE SEARCH + DURATION
@@ -166,8 +164,6 @@ const videoDetailsMap = {};
         publishedAt: item.snippet.publishedAt,
         duration:
           durationMap[item.id.videoId] || "00:00",
-          views:
-    videoDetailsMap[item.id.videoId]?.views || 0,
       }));
 
       setVideos(finalVideos);
@@ -179,24 +175,6 @@ const videoDetailsMap = {};
       setLoading(false);
     }
   };
-
-   const formatViews = (views) => {
-  const number = Number(views || 0);
-
-  if (number >= 1_000_000_000) {
-    return `${(number / 1_000_000_000).toFixed(1)}B`;
-  }
-
-  if (number >= 1_000_000) {
-    return `${(number / 1_000_000).toFixed(1)}M`;
-  }
-
-  if (number >= 1_000) {
-    return `${(number / 1_000).toFixed(1)}K`;
-  }
-
-  return number.toLocaleString();
-};
 
   // ==========================================
   // COPY
@@ -420,7 +398,7 @@ const videoDetailsMap = {};
                           </a>
 
                           <p className="mt-2 text-sm text-slate-800 text-bold">
-                            {video.channel} - {video.duration} - 📅 {new Date(video.publishedAt).toLocaleDateString()} - 👁 {formatViews(video.views)} views
+                            {video.channel} - {video.duration} - 📅 {new Date(video.publishedAt).toLocaleDateString()}
                           </p>
 
                         </div>
