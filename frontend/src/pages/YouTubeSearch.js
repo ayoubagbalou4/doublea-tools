@@ -1,7 +1,12 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Layout from "./Layout";
 
 export default function YouTubeSearch() {
+
+   useEffect(() => {
+              document.title = "Y Subdomain  ";
+    }, []);
+  
   const [query, setQuery] = useState("");
   const [maxResults, setMaxResults] = useState(5);
     const [showMedia, setShowMedia] = useState(false);
