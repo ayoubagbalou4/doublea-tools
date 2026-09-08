@@ -124,7 +124,7 @@ if (publishedBefore) {
       // ==========================================
 
       const detailsParams = new URLSearchParams({
-        part: "contentDetails",
+        part: "contentDetails,statistics",
         id: videoIds.join(","),
         key: API_KEY,
       });
@@ -146,25 +146,31 @@ if (publishedBefore) {
       const durationMap = {};
 
       (detailsData.items || []).forEach((video) => {
-        durationMap[video.id] =
-          formatDuration(video.contentDetails.duration);
-      });
+  videoDetailsMap[video.id] = {
+    duration: formatDuration(video.contentDetails.duration),
+    views: Number(video.statistics?.viewCount || 0),
+  };
+});
 
       // ==========================================
       // 3. COMBINE SEARCH + DURATION
       // ==========================================
 
       const finalVideos = items.map((item) => ({
-        id: item.id.videoId,
-        title: item.snippet.title,
-        channel: item.snippet.channelTitle,
-        thumbnail:
-          item.snippet.thumbnails?.medium?.url ||
-          item.snippet.thumbnails?.default?.url,
-        publishedAt: item.snippet.publishedAt,
-        duration:
-          durationMap[item.id.videoId] || "00:00",
-      }));
+           id: item.id.videoId,
+           title: item.snippet.title,
+           channel: item.snippet.channelTitle,
+           thumbnail:
+             item.snippet.thumbnails?.medium?.url ||
+             item.snippet.thumbnails?.default?.url,
+           publishedAt: item.snippet.publishedAt,
+           duration:
+             videoDetailsMap[item.id.videoId]?.duration || "00:00",
+           views:
+             videoDetailsMap[item.id.videoId]?.views || 0,
+         }));
+
+setVideos(finalVideos);
 
       setVideos(finalVideos);
     } catch (err) {
@@ -190,6 +196,23 @@ if (publishedBefore) {
     }, 1500);
   };
 
+   const formatViews = (views) => {
+  const number = Number(views || 0);
+
+  if (number >= 1_000_000_000) {
+    return `${(number / 1_000_000_000).toFixed(1)}B`;
+  }
+
+  if (number >= 1_000_000) {
+    return `${(number / 1_000_000).toFixed(1)}M`;
+  }
+
+  if (number >= 1_000) {
+    return `${(number / 1_000).toFixed(1)}K`;
+  }
+
+  return number.toLocaleString();
+};
 
   return (
     <Layout>
@@ -398,8 +421,18 @@ if (publishedBefore) {
                           </a>
 
                           <p className="mt-2 text-sm text-slate-500">
-                            {video.channel} - {video.duration}
-                          </p>
+                                      {video.channel} · {video.duration}
+                                    </p>
+                                    
+                                    <div className="mt-3 flex flex-wrap gap-2">
+                                      <span className="rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-medium text-slate-600">
+                                        👁 {formatViews(video.views)} views
+                                      </span>
+                                    
+                                      <span className="rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-medium text-slate-600">
+                                        📅 {new Date(video.publishedAt).toLocaleDateString()}
+                                      </span>
+                                    </div>
 
                         </div>
 
