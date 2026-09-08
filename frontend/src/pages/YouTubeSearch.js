@@ -123,54 +123,98 @@ if (publishedBefore) {
       // 2. GET VIDEO DETAILS / DURATION
       // ==========================================
 
-      const detailsParams = new URLSearchParams({
-        part: "contentDetails,statistics",
-        id: videoIds.join(","),
-        key: API_KEY,
-      });
+      const searchParams = new URLSearchParams({
+  part: "snippet",
+  q: query.trim(),
+  type: "video",
+  maxResults: String(
+    Math.min(Math.max(Number(maxResults) || 5, 1), 50)
+  ),
+  key: API_KEY,
+});
 
-      const detailsResponse = await fetch(
-        `https://www.googleapis.com/youtube/v3/videos?${detailsParams}`
-      );
+if (publishedAfter) {
+  searchParams.set(
+    "publishedAfter",
+    new Date(`${publishedAfter}T00:00:00Z`).toISOString()
+  );
+}
 
-      const detailsData = await detailsResponse.json();
+if (publishedBefore) {
+  searchParams.set(
+    "publishedBefore",
+    new Date(`${publishedBefore}T23:59:59Z`).toISOString()
+  );
+}
 
-      if (!detailsResponse.ok) {
-        throw new Error(
-          detailsData?.error?.message ||
-            "Could not get video details."
-        );
-      }
+const searchResponse = await fetch(
+  `https://www.googleapis.com/youtube/v3/search?${searchParams}`
+);
 
-      // Map durations by video ID
-      const durationMap = {};
+const searchData = await searchResponse.json();
 
-      (detailsData.items || []).forEach((video) => {
+if (!searchResponse.ok) {
+  throw new Error(
+    searchData?.error?.message || "YouTube search failed."
+  );
+}
+
+const items = searchData.items || [];
+
+if (!items.length) {
+  setVideos([]);
+  setLoading(false);
+  return;
+}
+
+const videoIds = items
+  .map((item) => item.id?.videoId)
+  .filter(Boolean);
+
+// Get duration + statistics
+const detailsParams = new URLSearchParams({
+  part: "contentDetails,statistics",
+  id: videoIds.join(","),
+  key: API_KEY,
+});
+
+const detailsResponse = await fetch(
+  `https://www.googleapis.com/youtube/v3/videos?${detailsParams}`
+);
+
+const detailsData = await detailsResponse.json();
+
+if (!detailsResponse.ok) {
+  throw new Error(
+    detailsData?.error?.message ||
+      "Could not get video details."
+  );
+}
+
+// Map video details
+const videoDetailsMap = {};
+
+(detailsData.items || []).forEach((video) => {
   videoDetailsMap[video.id] = {
     duration: formatDuration(video.contentDetails.duration),
     views: Number(video.statistics?.viewCount || 0),
   };
 });
 
-      // ==========================================
-      // 3. COMBINE SEARCH + DURATION
-      // ==========================================
-
-      const finalVideos = items.map((item) => ({
-           id: item.id.videoId,
-           title: item.snippet.title,
-           channel: item.snippet.channelTitle,
-           thumbnail:
-             item.snippet.thumbnails?.medium?.url ||
-             item.snippet.thumbnails?.default?.url,
-           publishedAt: item.snippet.publishedAt,
-           duration:
-             videoDetailsMap[item.id.videoId]?.duration || "00:00",
-           views:
-             videoDetailsMap[item.id.videoId]?.views || 0,
-         }));
-
-setVideos(finalVideos);
+// Combine everything
+const finalVideos = items.map((item) => ({
+  id: item.id.videoId,
+  title: item.snippet.title,
+  channel: item.snippet.channelTitle,
+  thumbnail:
+    item.snippet.thumbnails?.medium?.url ||
+    item.snippet.thumbnails?.default?.url,
+  publishedAt: item.snippet.publishedAt,
+  duration:
+    videoDetailsMap[item.id.videoId]?.duration || "00:00",
+  views:
+    videoDetailsMap[item.id.videoId]?.views || 0,
+}));
 
       setVideos(finalVideos);
     } catch (err) {
