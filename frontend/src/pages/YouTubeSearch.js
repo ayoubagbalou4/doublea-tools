@@ -295,7 +295,7 @@ if (publishedBefore) {
               >
                 {loading
                   ? "Searching..."
-                  : "Search YouTube"}
+                  : "Search"}
               </button>
             </div>
 
