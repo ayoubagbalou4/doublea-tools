@@ -397,8 +397,8 @@ if (publishedBefore) {
                             {video.title}
                           </a>
 
-                          <p className="mt-2 text-sm text-slate-500">
-                            {video.channel} - {video.duration}
+                          <p className="mt-2 text-sm text-slate-800 text-bold">
+                            {video.channel} - {video.duration} - 📅 {new Date(video.publishedAt).toLocaleDateString()}
                           </p>
 
                         </div>
