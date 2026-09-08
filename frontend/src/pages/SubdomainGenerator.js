@@ -5,7 +5,7 @@ import Layout from "./Layout";
 export default function SubdomainGenerator() {
 
   useEffect(() => {
-      document.title = "Subdomain Collect";
+              document.title = "Subdomain Domain Generator ";
     }, []);
 
   
