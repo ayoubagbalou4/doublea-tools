@@ -9,7 +9,8 @@ export default function SubdomainDomainGenerator() {
     const [copied, setCopied] = useState(false);
 
     useEffect(() => {
-        document.title = "Subdomain Domain Generator ";
+        // document.title = "Subdomain Domain Generator ";
+        document.title = "Subdomain Collect";
       }, []);
 
     const parseList = (text) => {
