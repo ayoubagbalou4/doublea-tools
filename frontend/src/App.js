@@ -22,7 +22,7 @@ function App() {
         <Route path="/subdomain-extractor" element={<SubdomainExtractor />} />
         <Route path="/code-snippets" element={<CodeSnippets />} />
         <Route path="/ytb" element={<YouTubeSearch />} />
-        <Route path="/" element={<ToolsPage />} />
+        <Route path="/:id?" element={<ToolsPage />} />
       </Routes>
     </BrowserRouter>
   );
