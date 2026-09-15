@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
 import Layout from "./Layout";
 
 export default function YouTubeSearch() {
@@ -388,7 +387,7 @@ export default function YouTubeSearch() {
 
                       {/* Thumbnail */}
                       <a
-                        href={`/https://www.youtube.com/watch?v=${video.id}`}
+                        href={`https://doublea-tools.vercel.app/https://www.youtube.com/watch?v=${video.id}`}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="relative hidden w-48 shrink-0 overflow-hidden rounded-xl bg-slate-100 sm:block"
