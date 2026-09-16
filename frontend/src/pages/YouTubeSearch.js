@@ -8,7 +8,7 @@ export default function YouTubeSearch() {
   }, []);
 
   const [query, setQuery] = useState("");
-  const [maxResults, setMaxResults] = useState(5);
+  const [maxResults, setMaxResults] = useState(50);
   const [showMedia, setShowMedia] = useState(false);
 
   const [videos, setVideos] = useState([]);
