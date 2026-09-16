@@ -1,5 +1,6 @@
 
 import { useEffect, useRef, useState } from "react";
+const { id } = useParams();
 import Layout from "./Layout";
 
 export default function ToolsPage() {
@@ -30,7 +31,11 @@ export default function ToolsPage() {
      YOUTUBE
   ========================= */
 
-  const [url, setUrl] = useState("");
+  const [url, setUrl] = useState(
+    id
+      ? `https://www.youtube.com/watch?v=${id}`
+      : ""
+  );
   const [jumpTime, setJumpTime] = useState("");
 
   const [videoLoaded, setVideoLoaded] = useState(false);
