@@ -1,10 +1,11 @@
 
 import { useEffect, useRef, useState } from "react";
-const { id } = useParams();
+import { useParams } from "react-router-dom";
+
 import Layout from "./Layout";
 
 export default function ToolsPage() {
-  
+  const { id } = useParams();
 
   useEffect(() => {
     document.title = "Tools";
