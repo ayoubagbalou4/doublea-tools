@@ -218,19 +218,7 @@ export default function YouTubeSearch() {
         <main className="mx-auto max-w-full px-6 py-10">
 
           {/* =================================
-            HEADER
-        ================================= */}
-
-          <div className="mb-8">
-            <h1 className="text-3xl font-bold tracking-tight">
-              Search
-            </h1>
-
-            <p className="mt-2 text-slate-500">
-              Search and get video titles,
-              durations, channels and thumbnails.
-            </p>
-          </div>
+            
 
           {/* =================================
             SEARCH BOX
