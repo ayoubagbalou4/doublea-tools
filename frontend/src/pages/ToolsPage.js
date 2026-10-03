@@ -7,6 +7,8 @@ import Layout from "./Layout";
 export default function ToolsPage() {
   const { id } = useParams();
 
+    const [showV, setShowV] = useState(false);
+
   useEffect(() => {
     document.title = "Tools";
   }, []);
@@ -558,7 +560,7 @@ google.com`}
             {videoLoaded ? (
               <iframe
                 ref={iframeRef}
-                className="aspect-video w-5"
+                className="aspect-video w-50"
                 src={(() => {
                   const videoId =
                     getVideoId(url);
