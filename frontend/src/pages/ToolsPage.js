@@ -7,8 +7,6 @@ import Layout from "./Layout";
 export default function ToolsPage() {
   const { id } = useParams();
 
-    const [showV, setShowV] = useState(false);
-
   useEffect(() => {
     document.title = "Tools";
   }, []);
