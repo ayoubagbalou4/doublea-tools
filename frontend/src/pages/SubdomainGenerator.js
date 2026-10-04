@@ -6955,11 +6955,14 @@ squandermania
       const word1 =
         list1[Math.floor(Math.random() * list1.length)];
 
+      const word3 =
+        list1[Math.floor(Math.random() * list1.length)];
+
       const word2 =
         list2[Math.floor(Math.random() * list2.length)];
 
       generated.add(
-        `${word1}.${word2}.${baseDomain.replace(
+        `${word1}-${word3}.${word2}.${baseDomain.replace(
           /^\.+|\.+$/g,
           ""
         )}`
