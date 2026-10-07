@@ -4929,13 +4929,6 @@ export default function CodeSnippets() {
 
                     {/* Header */}
                     <div className="mb-8">
-                        <h1 className="text-3xl font-bold tracking-tight">
-                            Code Snippets
-                        </h1>
-
-                        <p className="mt-2 text-slate-500">
-                            Useful code snippets ready to copy and use.
-                        </p>
                     </div>
 
                     {/* Code Grid */}
