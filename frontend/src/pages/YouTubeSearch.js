@@ -1,6 +1,10 @@
 import { useEffect, useState } from "react";
 import Layout from "./Layout";
 
+const ARABIC_REGEX = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]/;
+
+const isArabic = (text = "") => ARABIC_REGEX.test(text);
+
 export default function YouTubeSearch() {
 
   useEffect(() => {
@@ -401,6 +405,8 @@ export default function YouTubeSearch() {
                               href={`https://www.youtube.com/watch?v=${video.id}`}
                               target="_blank"
                               rel="noopener noreferrer"
+                              dir={isArabic(video.title) ? "rtl" : "ltr"}
+                              style={isArabic(video.title) ? { fontFamily: "'Cairo', sans-serif" } : undefined}
                               className="line-clamp-2 font-semibold leading-6 text-slate-800 transition hover:text-blue-600"
                             >
                               {video.title}
