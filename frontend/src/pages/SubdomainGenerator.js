@@ -7018,12 +7018,12 @@ squandermania
 
   return (
     <Layout>
-      <div className="min-h-screen bg-slate-50 text-slate-900">
+      <div className="text-slate-900">
 
-        <main className="mx-auto max-w-full px-6 py-10">
+        <main className="w-full px-4 py-8 sm:px-6 lg:px-8">
 
           {/* Inputs */}
-          <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          <section className="rounded-2xl border border-slate-200/70 bg-white p-5 shadow-card">
 
             <div className="mb-5">
               <h2 className="font-semibold text-slate-900">
@@ -7136,7 +7136,7 @@ rustic`}
                 !words1.trim() ||
                 !words2.trim()
               }
-              className="mt-6 w-full rounded-xl bg-blue-600 px-5 py-3 text-sm font-semibold text-white shadow-sm shadow-blue-600/20 transition hover:bg-blue-700 active:scale-[0.99] disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-400 disabled:shadow-none"
+              className="mt-6 w-full rounded-xl bg-blue-600 px-5 py-3 text-sm font-semibold text-white shadow-glow transition hover:bg-blue-700 active:scale-[0.99] disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-400 disabled:shadow-none"
             >
               {generating
                 ? "Generating..."
@@ -7146,7 +7146,7 @@ rustic`}
 
           {/* Progress */}
           {(generating || progress > 0) && (
-            <section className="mt-6 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+            <section className="mt-6 rounded-2xl border border-slate-200/70 bg-white p-5 shadow-card">
 
               <div className="mb-3 flex items-center justify-between">
                 <div>
@@ -7179,7 +7179,7 @@ rustic`}
           )}
 
           {/* Results */}
-          <section className="mt-6 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+          <section className="mt-6 overflow-hidden rounded-2xl border border-slate-200/70 bg-white shadow-card">
 
             {/* Result Header */}
             <div className="flex flex-col gap-4 border-b border-slate-100 px-6 py-5 sm:flex-row sm:items-center sm:justify-between">
@@ -7190,7 +7190,7 @@ rustic`}
                     Generated Subdomains
                   </h2>
 
-                  <span className="rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-600">
+                  <span className="rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-600 ring-1 ring-inset ring-emerald-600/15">
                     {results.length} generated
                   </span>
                 </div>
@@ -7212,7 +7212,7 @@ rustic`}
                 <button
                   onClick={copyResults}
                   disabled={!results.length}
-                  className="rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm shadow-blue-600/20 transition hover:bg-blue-700 active:scale-[0.98] disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-400 disabled:shadow-none"
+                  className="rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white shadow-glow transition hover:bg-blue-700 active:scale-[0.98] disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-400 disabled:shadow-none"
                 >
                   {copied ? "✓ Copied" : "⧉ Copy All"}
                 </button>

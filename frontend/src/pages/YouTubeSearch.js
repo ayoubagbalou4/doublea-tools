@@ -218,8 +218,8 @@ export default function YouTubeSearch() {
 
   return (
     <Layout>
-      <div className="min-h-screen bg-slate-50 text-slate-900">
-        <main className="mx-auto max-w-full px-6 py-10">
+      <div className="text-slate-900">
+        <main className="w-full px-4 py-8 sm:px-6 lg:px-8">
 
           {/* =================================
             
@@ -228,7 +228,7 @@ export default function YouTubeSearch() {
             SEARCH BOX
         ================================= */}
 
-          <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+          <section className="rounded-2xl border border-slate-200/70 bg-white p-6 shadow-card">
 
             <div className="grid gap-5 md:grid-cols-[1fr_180px_180px_180px_auto]">
 
@@ -304,7 +304,7 @@ export default function YouTubeSearch() {
                 <button
                   onClick={searchYouTube}
                   disabled={loading}
-                  className="w-full rounded-xl bg-blue-600 px-6 py-3 text-sm font-semibold text-white shadow-sm shadow-blue-600/20 transition hover:bg-blue-700 active:scale-[0.98] disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-400 md:w-auto"
+                  className="w-full rounded-xl bg-blue-600 px-6 py-3 text-sm font-semibold text-white shadow-glow transition hover:bg-blue-700 active:scale-[0.98] disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-400 md:w-auto"
                 >
                   {loading
                     ? "Searching..."
@@ -339,7 +339,7 @@ export default function YouTubeSearch() {
         ================================= */}
 
           {videos.length > 0 && (
-            <section className="mt-6 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+            <section className="mt-6 overflow-hidden rounded-2xl border border-slate-200/70 bg-white shadow-card">
 
               <div className="flex flex-col gap-4 border-b border-slate-100 px-6 py-5 sm:flex-row sm:items-center sm:justify-between">
 
@@ -350,7 +350,7 @@ export default function YouTubeSearch() {
                       Search Results
                     </h2>
 
-                    <span className="rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-600">
+                    <span className="rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-600 ring-1 ring-inset ring-blue-600/15">
                       {videos.length} videos
                     </span>
 
@@ -457,7 +457,7 @@ export default function YouTubeSearch() {
         ================================= */}
 
           {!loading && !videos.length && !error && (
-            <div className="mt-6 flex h-64 flex-col items-center justify-center rounded-2xl border border-dashed border-slate-200 bg-white">
+            <div className="mt-6 flex h-64 flex-col items-center justify-center rounded-2xl border border-dashed border-slate-200/70 bg-white">
 
               <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-slate-50 text-2xl">
               </div>
@@ -477,7 +477,7 @@ export default function YouTubeSearch() {
         ================================= */}
 
           {loading && (
-            <div className="mt-6 rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
+            <div className="mt-6 rounded-2xl border border-slate-200/70 bg-white p-8 shadow-card">
 
               <div className="flex items-center justify-center gap-3">
 
