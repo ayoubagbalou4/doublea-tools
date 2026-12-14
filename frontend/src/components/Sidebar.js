@@ -18,6 +18,11 @@ export default function Sidebar() {
       name: "Href Extractor",
       icon: "↗",
     },
+    {
+      path: "/href-editor",
+      name: "Href Editor",
+      icon: "✎",
+    },
 
     {
       path: "/subdomain-generator",
