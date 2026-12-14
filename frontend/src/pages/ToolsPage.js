@@ -498,7 +498,7 @@ google.com`}
               disabled={!videoLoaded}
               className="rounded-xl border border-slate-200 bg-white px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
             >
-              ▶
+              
             </button>
 
             <button
@@ -506,7 +506,7 @@ google.com`}
               disabled={!videoLoaded}
               className="rounded-xl border border-slate-200 bg-white px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
             >
-              ⏸
+              
             </button>
 
             <button
