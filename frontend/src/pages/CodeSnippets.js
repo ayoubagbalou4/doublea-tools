@@ -5354,8 +5354,8 @@ export default function CodeSnippets() {
 
     return (
         <Layout >
-            <div className="min-h-screen bg-slate-50 text-slate-900">
-                <main className="mx-auto max-w-full px-6 py-10">
+            <div className="text-slate-900">
+                <main className="w-full px-4 py-8 sm:px-6 lg:px-8">
 
                     {/* Header */}
                     <div className="mb-8">
@@ -5367,7 +5367,7 @@ export default function CodeSnippets() {
                         {snippets.map((snippet, index) => (
                             <div
                                 key={index}
-                                className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm h-60"
+                                className="overflow-hidden rounded-2xl border border-slate-200/70 bg-white shadow-card h-60"
                             >
 
                                 {/* Card Header */}

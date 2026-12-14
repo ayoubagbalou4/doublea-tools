@@ -57,9 +57,9 @@ export default function DomainFilter() {
   return (
 
     <Layout>
-      <div className="min-h-screen bg-slate-50 text-slate-900">
+      <div className="text-slate-900">
         {/* Main */}
-        <main className="mx-auto max-w-full px-6 py-10">          
+        <main className="w-full px-4 py-8 sm:px-6 lg:px-8">          
 
           {/* Input Cards */}
           <div className="grid gap-6 lg:grid-cols-2">
@@ -100,7 +100,7 @@ example.com`}
           </div>
 
           {/* Result */}
-          <section className="mt-6 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+          <section className="mt-6 overflow-hidden rounded-2xl border border-slate-200/70 bg-white shadow-card">
             {/* Result Header */}
             <div className="flex flex-col gap-4 border-b border-slate-100 px-6 py-5 sm:flex-row sm:items-center sm:justify-between">
               <div>
@@ -109,7 +109,7 @@ example.com`}
                     Filtered Domains
                   </h3>
 
-                  <span className="rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-600">
+                  <span className="rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-600 ring-1 ring-inset ring-emerald-600/15">
                     {filteredDomains.length} remaining
                   </span>
                 </div>
@@ -122,7 +122,7 @@ example.com`}
               <button
                 onClick={handleCopy}
                 disabled={!filteredDomains.length}
-                className="flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm shadow-blue-600/20 transition hover:bg-blue-700 active:scale-[0.98] disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-400 disabled:shadow-none"
+                className="flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white shadow-glow transition hover:bg-blue-700 active:scale-[0.98] disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-400 disabled:shadow-none"
               >
                 {copied ? (
                   <>
@@ -182,7 +182,7 @@ function DomainCard({
   children,
 }) {
   return (
-    <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:shadow-md">
+    <section className="rounded-2xl border border-slate-200/70 bg-white p-5 shadow-card transition hover:shadow-md">
       <div className="mb-4 flex items-start justify-between gap-4">
         <div>
           <h3 className="font-semibold text-slate-900">

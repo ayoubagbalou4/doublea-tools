@@ -361,10 +361,10 @@ export default function ToolsPage() {
   return (
 
     <Layout>
-    <div className="min-h-screen bg-slate-50 text-slate-900">
+    <div className="text-slate-900">
 
 
-      <main className="mx-auto max-w-full px-6 py-10">
+      <main className="w-full px-4 py-8 sm:px-6 lg:px-8">
 
         {/* =========================
             PAGE HEADER
@@ -384,7 +384,7 @@ export default function ToolsPage() {
             DUPLICATE DOMAINS
         ========================= */}
 
-        <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+        <section className="rounded-2xl border border-slate-200/70 bg-white p-6 shadow-card">
 
           <div className="mb-5 flex items-center justify-between">
             <div>
@@ -397,7 +397,7 @@ export default function ToolsPage() {
               </p>
             </div>
 
-            <span className="rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-600">
+            <span className="rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-600 ring-1 ring-inset ring-blue-600/15">
               {uniqueDomains.length} unique
             </span>
           </div>
@@ -419,7 +419,7 @@ google.com`}
             <button
               onClick={copyDomains}
               disabled={!uniqueDomains.length}
-              className="rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-400"
+              className="rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white shadow-glow transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-400"
             >
               Copy Unique Domains
             </button>
@@ -444,7 +444,7 @@ google.com`}
             YOUTUBE PLAYER
         ========================= */}
 
-        <section className="mt-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+        <section className="mt-6 rounded-2xl border border-slate-200/70 bg-white p-6 shadow-card">
 
           <div className="mb-5">
           </div>

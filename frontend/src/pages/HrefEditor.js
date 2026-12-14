@@ -113,10 +113,10 @@ export default function HrefEditor() {
 
   return (
     <Layout>
-      <div className="min-h-screen bg-slate-50 text-slate-900">
-        <main className="mx-auto max-w-full px-6 py-10">
+      <div className="text-slate-900">
+        <main className="w-full px-4 py-8 sm:px-6 lg:px-8">
           {/* Input */}
-          <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          <section className="rounded-2xl border border-slate-200/70 bg-white p-5 shadow-card">
             <div className="mb-4 flex items-center justify-between gap-3">
               <div>
                 <h3 className="font-semibold text-slate-900">HTML Input</h3>
@@ -125,7 +125,7 @@ export default function HrefEditor() {
                 </p>
               </div>
 
-              <span className="rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-600">
+              <span className="rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-600 ring-1 ring-inset ring-blue-600/15">
                 {input.length} characters
               </span>
             </div>
@@ -143,16 +143,16 @@ export default function HrefEditor() {
 
           <div className="mt-6 grid gap-6 lg:grid-cols-2">
             {/* Links */}
-            <section className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+            <section className="overflow-hidden rounded-2xl border border-slate-200/70 bg-white shadow-card">
               <div className="flex flex-col gap-4 border-b border-slate-100 px-6 py-5 sm:flex-row sm:items-center sm:justify-between">
                 <div>
                   <div className="flex items-center gap-3">
                     <h3 className="font-semibold text-slate-900">Links</h3>
-                    <span className="rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-600">
+                    <span className="rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-600 ring-1 ring-inset ring-emerald-600/15">
                       {links.length} found
                     </span>
                     {changedCount > 0 && (
-                      <span className="rounded-full bg-amber-50 px-2.5 py-1 text-xs font-semibold text-amber-600">
+                      <span className="rounded-full bg-amber-50 px-2.5 py-1 text-xs font-semibold text-amber-600 ring-1 ring-inset ring-amber-600/15">
                         {changedCount} changed
                       </span>
                     )}
@@ -272,7 +272,7 @@ export default function HrefEditor() {
             </section>
 
             {/* Output */}
-            <section className="flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+            <section className="flex flex-col overflow-hidden rounded-2xl border border-slate-200/70 bg-white shadow-card">
               <div className="flex flex-col gap-4 border-b border-slate-100 px-6 py-5 sm:flex-row sm:items-center sm:justify-between">
                 <div>
                   <h3 className="font-semibold text-slate-900">Final HTML</h3>
@@ -284,7 +284,7 @@ export default function HrefEditor() {
                 <button
                   onClick={copyHtml}
                   disabled={!finalHtml}
-                  className="flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm shadow-blue-600/20 transition hover:bg-blue-700 active:scale-[0.98] disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-400 disabled:shadow-none"
+                  className="flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white shadow-glow transition hover:bg-blue-700 active:scale-[0.98] disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-400 disabled:shadow-none"
                 >
                   {copied ? (
                     <>
